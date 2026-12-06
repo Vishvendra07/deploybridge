@@ -1,0 +1,35 @@
+name: DeployBridge checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bridge
+          POSTGRES_PASSWORD: bridge
+          POSTGRES_DB: bridge
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U bridge" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m pytest -q
+        env:
+          DEPLOYBRIDGE_TEST_POSTGRES: postgresql://bridge:bridge@127.0.0.1:5432/bridge
+      - run: npm --prefix web ci --no-fund
+      - run: npm --prefix web run build
+      - run: npm --prefix web audit --omit=dev --audit-level=high
+      - run: python -m pip install pip-audit
+      - run: pip-audit -r requirements.txt
+      - run: docker compose config --quiet

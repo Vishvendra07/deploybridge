@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tenant", "version", "title", "description", "source", "fields", "stages", "outbox"],
+  "properties": {
+    "tenant": {"type": "string", "pattern": "^[a-z][a-z0-9-]+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "title": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "source": {"enum": ["fhir", "shipment", "csv"]},
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "stage"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "stage": {"type": "string"},
+        "email": {"type": "string"},
+        "phone": {"type": "string"},
+        "detail": {"type": "string"}
+      }
+    },
+    "stages": {"type": "object", "additionalProperties": {"type": "string"}, "minProperties": 1},
+    "outbox": {"enum": ["none", "shipment_exception", "sales_followup"]}
+  }
+}

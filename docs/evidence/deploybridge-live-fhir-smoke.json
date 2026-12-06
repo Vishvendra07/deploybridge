@@ -1,0 +1,47 @@
+[
+  {
+    "deployment": "healthcare",
+    "connector": "fhir",
+    "source_records": 2,
+    "run_id": "489e11575a7c8fb4638dcf4c7dd05448d267bd658daa83167027883ef2d8e01e",
+    "outcomes": {
+      "ready": 2
+    },
+    "applied": 2,
+    "replay_writes": 0,
+    "reconciled": 2,
+    "rolled_back": 2,
+    "checks": "passed"
+  },
+  {
+    "deployment": "logistics",
+    "connector": "shipment",
+    "source_records": 4,
+    "run_id": "5997bb14be6d17cac6a489e404f65e546a43f73a70d783e652a62de2df17b4e3",
+    "outcomes": {
+      "ready": 3,
+      "rejected": 1
+    },
+    "applied": 3,
+    "replay_writes": 0,
+    "reconciled": 3,
+    "rolled_back": 3,
+    "checks": "passed"
+  },
+  {
+    "deployment": "sales",
+    "connector": "csv",
+    "source_records": 4,
+    "run_id": "d15cda599b68b13f894eb81e5b48dea06b2576d696773fcd27d19accce673ca6",
+    "outcomes": {
+      "ready": 2,
+      "review": 1,
+      "rejected": 1
+    },
+    "applied": 2,
+    "replay_writes": 0,
+    "reconciled": 2,
+    "rolled_back": 2,
+    "checks": "passed"
+  }
+]

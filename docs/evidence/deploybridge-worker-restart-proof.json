@@ -1,0 +1,10 @@
+{
+  "scope": "live local Temporal and PostgreSQL; freshly queued sales fixture with worker stopped",
+  "run_id": "58e0c2f156b75eea9cae9df65086fd2725e025c1c4f939c90d173fc6dc065999",
+  "apply_response_with_worker_offline": 202,
+  "writes_with_worker_offline": 0,
+  "writes_after_worker_restart": 2,
+  "replay_writes": 0,
+  "reconciled": 2,
+  "rolled_back": 2
+}

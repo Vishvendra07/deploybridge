@@ -1,0 +1,17 @@
+tenant: sales
+version: 1
+title: B2B Sales
+description: CRM migration and follow-up
+source: csv
+fields:
+  id: legacy_id
+  name: display_name
+  stage: funnel
+  email: email_address
+  phone: office_phone
+  detail: company
+stages:
+  prospect: Route to SDR
+  qualified: Account follow-up
+  closed: Archived
+outbox: sales_followup

@@ -1,0 +1,15 @@
+tenant: logistics
+version: 1
+title: Logistics
+description: Shipment tracking and exception handling
+source: shipment
+fields:
+  id: tracking_number
+  name: route
+  stage: status
+  detail: service
+stages:
+  in_transit: In transit
+  delayed: Exception
+  delivered: Delivered
+outbox: shipment_exception

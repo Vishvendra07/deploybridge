@@ -1,0 +1,15 @@
+tenant: healthcare
+version: 1
+title: Healthcare
+description: Synthetic intake, appointments, and document metadata
+source: fhir
+fields:
+  id: appointment_id
+  name: patient_alias
+  stage: status
+  detail: document
+stages:
+  booked: Scheduled
+  fulfilled: Completed
+  cancelled: Cancelled
+outbox: none

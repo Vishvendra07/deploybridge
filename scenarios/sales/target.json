@@ -1,0 +1,4 @@
+[
+  {"id":"account-rowan","name":"Rowan Parker","email":"rowan@example.test","phone":"2485550130","stage":"Prospect","detail":"ACME Industrial"},
+  {"id":"account-maya","name":"Maya Chen","email":"maya@example.test","phone":"7345550119","stage":"Prospect","detail":"Vertex Solutions"}
+]

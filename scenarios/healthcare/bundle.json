@@ -1,0 +1,11 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {"resource":{"resourceType":"Patient","id":"patient-a","name":[{"text":"Sample Patient A"}]},"request":{"method":"PUT","url":"Patient/patient-a"}},
+    {"resource":{"resourceType":"Patient","id":"patient-b","name":[{"text":"Sample Patient B"}]},"request":{"method":"PUT","url":"Patient/patient-b"}},
+    {"resource":{"resourceType":"Appointment","id":"apt-101","status":"booked","start":"2026-12-10T13:00:00Z","end":"2026-12-10T13:30:00Z","participant":[{"actor":{"reference":"Patient/patient-a"},"status":"accepted"}]},"request":{"method":"PUT","url":"Appointment/apt-101"}},
+    {"resource":{"resourceType":"Appointment","id":"apt-102","status":"fulfilled","start":"2026-12-01T13:00:00Z","end":"2026-12-01T13:30:00Z","participant":[{"actor":{"reference":"Patient/patient-b"},"status":"accepted"}]},"request":{"method":"PUT","url":"Appointment/apt-102"}},
+    {"resource":{"resourceType":"DocumentReference","id":"doc-101","status":"current","description":"Synthetic intake form","subject":{"reference":"Patient/patient-a"},"content":[{"attachment":{"contentType":"text/plain","title":"Synthetic intake form"}}]},"request":{"method":"PUT","url":"DocumentReference/doc-101"}}
+  ]
+}

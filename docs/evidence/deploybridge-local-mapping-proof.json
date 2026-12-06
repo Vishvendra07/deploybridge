@@ -1,0 +1,10 @@
+{
+  "scope": "actual local Qwen2.5 0.5B F16 inference on synthetic sales field names",
+  "model": "qwen-0.5b-base-f16",
+  "source_field_count": 6,
+  "validated_suggestions": {
+    "name": "display_name"
+  },
+  "discarded_model_output": false,
+  "config_sha256_verified_unchanged": "fc5fdcbc426a1b668fd17e68a9ab7f75d0671dfa5bba50162c53bbea8c1cab17"
+}

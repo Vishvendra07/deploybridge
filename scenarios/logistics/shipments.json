@@ -1,0 +1,6 @@
+[
+  {"tracking_number": "SH-5021", "route": "Detroit to Chicago", "status": "delayed", "service": "Priority freight"},
+  {"tracking_number": "SH-5022", "route": "Buffalo to Columbus", "status": "in_transit", "service": "Scheduled ground"},
+  {"tracking_number": "SH-5023", "route": "Cleveland to Detroit", "status": "delivered", "service": "Scheduled ground"},
+  {"tracking_number": "SH-5024", "route": "Chicago to Toledo", "status": "unknown", "service": "Expedited"}
+]

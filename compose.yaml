@@ -1,0 +1,91 @@
+name: deploybridge
+x-app: &app
+  image: deploybridge-local:dev
+  build: .
+  environment: &app-env
+    DATABASE_URL: postgresql://bridge:bridge@postgres:5432/bridge
+    SHIPMENT_WEBHOOK_SECRET: ${SHIPMENT_WEBHOOK_SECRET:-local-fixture-secret}
+    DEPLOYBRIDGE_OPERATOR_TOKEN: ${DEPLOYBRIDGE_OPERATOR_TOKEN:-demo-operator}
+    TEMPORAL_ADDRESS: temporal:7233
+    FHIR_BASE_URL: ${FHIR_BASE_URL:-}
+    SHIPMENT_BASE_URL: http://shipments:8099
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: bridge
+      POSTGRES_USER: bridge
+      POSTGRES_PASSWORD: bridge
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bridge -d bridge"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes: [data:/var/lib/postgresql/data]
+  temporal:
+    image: temporalio/temporal:1.10.1
+    volumes: [temporal-data:/tmp]
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--db-filename", "/tmp/deploybridge-temporal.db"]
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "localhost:7233"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  shipments:
+    <<: *app
+    command: ["uvicorn", "bridge.fixtures:app", "--host", "0.0.0.0", "--port", "8099"]
+  api:
+    <<: *app
+    environment:
+      <<: *app-env
+      GITEA_BASE_URL: ${GITEA_BASE_URL:-}
+      GITEA_INTERNAL_URL: ${GITEA_INTERNAL_URL:-http://gitea:3000}
+      DEPLOYBRIDGE_MODEL_URL: ${DEPLOYBRIDGE_MODEL_URL:-}
+      DEPLOYBRIDGE_MODEL_NAME: ${DEPLOYBRIDGE_MODEL_NAME:-}
+      GITEA_CLIENT_ID: ${GITEA_CLIENT_ID:-}
+      GITEA_CLIENT_SECRET: ${GITEA_CLIENT_SECRET:-}
+      GITEA_REDIRECT_URI: ${GITEA_REDIRECT_URI:-}
+      GITEA_REPOSITORY: ${GITEA_REPOSITORY:-}
+    ports: ["127.0.0.1:8098:8098"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8098/api/health', timeout=2)"]
+      interval: 4s
+      timeout: 3s
+      start_period: 60s
+      retries: 20
+    depends_on:
+      postgres: {condition: service_healthy}
+      temporal: {condition: service_healthy}
+      shipments: {condition: service_started}
+  worker:
+    <<: *app
+    command: ["python", "-m", "bridge.worker"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      temporal: {condition: service_healthy}
+  fhir:
+    image: hapiproject/hapi:v9.0.0-1
+    profiles: ["fhir", "connectors"]
+    mem_limit: 2g
+    environment:
+      HAPI_FHIR_ALLOW_PLACEHOLDER_REFERENCES: "false"
+  seed-fhir:
+    <<: *app
+    profiles: ["fhir", "connectors"]
+    environment:
+      FHIR_BASE_URL: http://fhir:8080/fhir
+    command: ["python", "-m", "bridge.seed_fhir"]
+    depends_on: [fhir]
+  gitea:
+    image: gitea/gitea:28.4.0-rootless
+    profiles: ["gitea", "connectors"]
+    ports: ["127.0.0.1:8030:3000"]
+    environment:
+      GITEA__server__ROOT_URL: http://localhost:8030/
+      GITEA__server__DISABLE_SSH: "true"
+      GITEA__server__SSH_CREATE_AUTHORIZED_KEYS_FILE: "false"
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__security__INSTALL_LOCK: "true"
+volumes:
+  data:
+  temporal-data:
